@@ -1,0 +1,1195 @@
+{
+  "seed": 19,
+  "data": {
+    "raw_rows": 776,
+    "recovered_total": 722,
+    "missing_token_total": 157,
+    "audit_by_column": {
+      "pregnancies": {
+        "recovered": 43,
+        "missing_tokens": 25
+      },
+      "glucose": {
+        "recovered": 66,
+        "missing_tokens": 34
+      },
+      "blood_pressure": {
+        "recovered": 67,
+        "missing_tokens": 30
+      },
+      "skin_thickness": {
+        "recovered": 0,
+        "missing_tokens": 0
+      },
+      "insulin": {
+        "recovered": 16,
+        "missing_tokens": 47
+      },
+      "bmi": {
+        "recovered": 85,
+        "missing_tokens": 21
+      },
+      "diabetes_pedigree": {
+        "recovered": 119,
+        "missing_tokens": 0
+      },
+      "age": {
+        "recovered": 0,
+        "missing_tokens": 0
+      },
+      "outcome": {
+        "recovered": 326,
+        "missing_tokens": 0
+      }
+    },
+    "class_counts": {
+      "0": 505,
+      "1": 271
+    },
+    "exact_duplicate_rows": 8,
+    "unique_exact_record_groups": 768,
+    "all_duplicate_crossing_checks_zero": true
+  },
+  "splits": {
+    "80/20": {
+      "train_shape": [
+        620,
+        8
+      ],
+      "test_shape": [
+        156,
+        8
+      ],
+      "train_class_counts": {
+        "0": 403,
+        "1": 217
+      },
+      "test_class_counts": {
+        "0": 102,
+        "1": 54
+      },
+      "outer_group_crossings": 0,
+      "cv_group_crossings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "models": {
+        "rf": {
+          "baseline": {
+            "best_params": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 1,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 100,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 19,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "train_metrics": {
+              "mcc": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f2": 1.0,
+              "pr_auc": 1.0,
+              "roc_auc": 1.0,
+              "balanced_accuracy": 1.0,
+              "precision": 1.0,
+              "accuracy": 1.0
+            },
+            "cv_mcc_mean": null,
+            "cv_to_test_mcc_gap": null,
+            "test_metrics": {
+              "mcc": 0.47217478553612635,
+              "recall": 0.5740740740740741,
+              "f1": 0.6326530612244898,
+              "f2": 0.5961538461538461,
+              "pr_auc": 0.747956746046845,
+              "roc_auc": 0.8104575163398694,
+              "balanced_accuracy": 0.7233115468409586,
+              "precision": 0.7045454545454546,
+              "accuracy": 0.7692307692307693
+            },
+            "confusion_counts": {
+              "tn": 89,
+              "fp": 13,
+              "fn": 23,
+              "tp": 31
+            },
+            "error_profiles": {
+              "tn": {
+                "count": 89,
+                "means": {
+                  "glucose": 105.29069767441861,
+                  "bmi": 30.47011494252874,
+                  "age": 31.820224719101123,
+                  "diabetes_pedigree": 0.410685393258427
+                },
+                "observed_n": {
+                  "glucose": 86,
+                  "bmi": 87,
+                  "age": 89,
+                  "diabetes_pedigree": 89
+                }
+              },
+              "fp": {
+                "count": 13,
+                "means": {
+                  "glucose": 142.41666666666666,
+                  "bmi": 34.62499999999999,
+                  "age": 36.69230769230769,
+                  "diabetes_pedigree": 0.46915384615384614
+                },
+                "observed_n": {
+                  "glucose": 12,
+                  "bmi": 12,
+                  "age": 13,
+                  "diabetes_pedigree": 13
+                }
+              },
+              "fn": {
+                "count": 23,
+                "means": {
+                  "glucose": 115.19047619047619,
+                  "bmi": 33.43043478260869,
+                  "age": 36.21739130434783,
+                  "diabetes_pedigree": 0.5053043478260869
+                },
+                "observed_n": {
+                  "glucose": 21,
+                  "bmi": 23,
+                  "age": 23,
+                  "diabetes_pedigree": 23
+                }
+              },
+              "tp": {
+                "count": 31,
+                "means": {
+                  "glucose": 157.44827586206895,
+                  "bmi": 36.51428571428571,
+                  "age": 37.61290322580645,
+                  "diabetes_pedigree": 0.6130645161290322
+                },
+                "observed_n": {
+                  "glucose": 29,
+                  "bmi": 28,
+                  "age": 31,
+                  "diabetes_pedigree": 31
+                }
+              }
+            }
+          },
+          "tuned": {
+            "best_params": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 4,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 200,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 19,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "train_metrics": {
+              "mcc": 0.8282813493282194,
+              "recall": 0.847926267281106,
+              "f1": 0.8846153846153846,
+              "f2": 0.8622305529522024,
+              "pr_auc": 0.9667847355035433,
+              "roc_auc": 0.9805033676001418,
+              "balanced_accuracy": 0.9053527118043248,
+              "precision": 0.9246231155778895,
+              "accuracy": 0.9225806451612903
+            },
+            "cv_mcc_mean": 0.4547462221157083,
+            "cv_to_test_mcc_gap": -0.022141873608167495,
+            "test_metrics": {
+              "mcc": 0.4326043485075408,
+              "recall": 0.5740740740740741,
+              "f1": 0.6138613861386139,
+              "f2": 0.5893536121673004,
+              "pr_auc": 0.7650643183108773,
+              "roc_auc": 0.8202614379084967,
+              "balanced_accuracy": 0.7086056644880174,
+              "precision": 0.6595744680851063,
+              "accuracy": 0.75
+            },
+            "confusion_counts": {
+              "tn": 86,
+              "fp": 16,
+              "fn": 23,
+              "tp": 31
+            },
+            "error_profiles": {
+              "tn": {
+                "count": 86,
+                "means": {
+                  "glucose": 103.79268292682927,
+                  "bmi": 30.207142857142863,
+                  "age": 31.88372093023256,
+                  "diabetes_pedigree": 0.4084302325581394
+                },
+                "observed_n": {
+                  "glucose": 82,
+                  "bmi": 84,
+                  "age": 86,
+                  "diabetes_pedigree": 86
+                }
+              },
+              "fp": {
+                "count": 16,
+                "means": {
+                  "glucose": 140.8125,
+                  "bmi": 35.266666666666666,
+                  "age": 35.4375,
+                  "diabetes_pedigree": 0.47031249999999997
+                },
+                "observed_n": {
+                  "glucose": 16,
+                  "bmi": 15,
+                  "age": 16,
+                  "diabetes_pedigree": 16
+                }
+              },
+              "fn": {
+                "count": 23,
+                "means": {
+                  "glucose": 112.86363636363636,
+                  "bmi": 32.6695652173913,
+                  "age": 37.08695652173913,
+                  "diabetes_pedigree": 0.5219130434782607
+                },
+                "observed_n": {
+                  "glucose": 22,
+                  "bmi": 23,
+                  "age": 23,
+                  "diabetes_pedigree": 23
+                }
+              },
+              "tp": {
+                "count": 31,
+                "means": {
+                  "glucose": 160.78571428571428,
+                  "bmi": 37.13928571428571,
+                  "age": 36.96774193548387,
+                  "diabetes_pedigree": 0.600741935483871
+                },
+                "observed_n": {
+                  "glucose": 28,
+                  "bmi": 28,
+                  "age": 31,
+                  "diabetes_pedigree": 31
+                }
+              }
+            },
+            "feature_importances": {
+              "pregnancies": 0.06187238089534062,
+              "glucose": 0.28041956531962464,
+              "blood_pressure": 0.059008136984890804,
+              "skin_thickness": 0.09450791040933028,
+              "insulin": 0.16509994427559094,
+              "bmi": 0.13275391658863053,
+              "diabetes_pedigree": 0.09568846892866123,
+              "age": 0.110649676597931
+            },
+            "inner_diagnostic_group_crossings": 0,
+            "inner_cv_group_crossings": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "xgb": {
+          "baseline": {
+            "best_params": {
+              "objective": "binary:logistic",
+              "base_score": null,
+              "booster": null,
+              "callbacks": null,
+              "colsample_bylevel": null,
+              "colsample_bynode": null,
+              "colsample_bytree": null,
+              "device": null,
+              "early_stopping_rounds": null,
+              "enable_categorical": false,
+              "eval_metric": "logloss",
+              "feature_types": null,
+              "feature_weights": null,
+              "gamma": null,
+              "grow_policy": null,
+              "importance_type": null,
+              "interaction_constraints": null,
+              "learning_rate": null,
+              "max_bin": null,
+              "max_cat_threshold": null,
+              "max_cat_to_onehot": null,
+              "max_delta_step": null,
+              "max_depth": null,
+              "max_leaves": null,
+              "min_child_weight": null,
+              "missing": "NaN",
+              "monotone_constraints": null,
+              "multi_strategy": null,
+              "n_estimators": null,
+              "n_jobs": 1,
+              "num_parallel_tree": null,
+              "random_state": 19,
+              "reg_alpha": null,
+              "reg_lambda": null,
+              "sampling_method": null,
+              "scale_pos_weight": null,
+              "subsample": null,
+              "tree_method": null,
+              "validate_parameters": null,
+              "verbosity": null
+            },
+            "train_metrics": {
+              "mcc": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f2": 1.0,
+              "pr_auc": 0.9999999999999999,
+              "roc_auc": 1.0,
+              "balanced_accuracy": 1.0,
+              "precision": 1.0,
+              "accuracy": 1.0
+            },
+            "cv_mcc_mean": null,
+            "cv_to_test_mcc_gap": null,
+            "test_metrics": {
+              "mcc": 0.3833575508376409,
+              "recall": 0.5740740740740741,
+              "f1": 0.5904761904761905,
+              "f2": 0.5805243445692884,
+              "pr_auc": 0.6792101909757267,
+              "roc_auc": 0.7730573710965867,
+              "balanced_accuracy": 0.6889978213507626,
+              "precision": 0.6078431372549019,
+              "accuracy": 0.7243589743589743
+            },
+            "confusion_counts": {
+              "tn": 82,
+              "fp": 20,
+              "fn": 23,
+              "tp": 31
+            },
+            "error_profiles": {
+              "tn": {
+                "count": 82,
+                "means": {
+                  "glucose": 103.11392405063292,
+                  "bmi": 30.218750000000007,
+                  "age": 31.48780487804878,
+                  "diabetes_pedigree": 0.41407317073170735
+                },
+                "observed_n": {
+                  "glucose": 79,
+                  "bmi": 80,
+                  "age": 82,
+                  "diabetes_pedigree": 82
+                }
+              },
+              "fp": {
+                "count": 20,
+                "means": {
+                  "glucose": 137.78947368421052,
+                  "bmi": 34.15263157894737,
+                  "age": 36.35,
+                  "diabetes_pedigree": 0.43479999999999996
+                },
+                "observed_n": {
+                  "glucose": 19,
+                  "bmi": 19,
+                  "age": 20,
+                  "diabetes_pedigree": 20
+                }
+              },
+              "fn": {
+                "count": 23,
+                "means": {
+                  "glucose": 119.14285714285714,
+                  "bmi": 33.74090909090909,
+                  "age": 35.78260869565217,
+                  "diabetes_pedigree": 0.4927391304347825
+                },
+                "observed_n": {
+                  "glucose": 21,
+                  "bmi": 22,
+                  "age": 23,
+                  "diabetes_pedigree": 23
+                }
+              },
+              "tp": {
+                "count": 31,
+                "means": {
+                  "glucose": 154.58620689655172,
+                  "bmi": 36.17241379310344,
+                  "age": 37.935483870967744,
+                  "diabetes_pedigree": 0.6223870967741935
+                },
+                "observed_n": {
+                  "glucose": 29,
+                  "bmi": 29,
+                  "age": 31,
+                  "diabetes_pedigree": 31
+                }
+              }
+            }
+          },
+          "tuned": {
+            "best_params": {
+              "objective": "binary:logistic",
+              "base_score": null,
+              "booster": null,
+              "callbacks": null,
+              "colsample_bylevel": null,
+              "colsample_bynode": null,
+              "colsample_bytree": null,
+              "device": null,
+              "early_stopping_rounds": null,
+              "enable_categorical": false,
+              "eval_metric": "logloss",
+              "feature_types": null,
+              "feature_weights": null,
+              "gamma": null,
+              "grow_policy": null,
+              "importance_type": null,
+              "interaction_constraints": null,
+              "learning_rate": 0.03,
+              "max_bin": null,
+              "max_cat_threshold": null,
+              "max_cat_to_onehot": null,
+              "max_delta_step": null,
+              "max_depth": 2,
+              "max_leaves": null,
+              "min_child_weight": null,
+              "missing": "NaN",
+              "monotone_constraints": null,
+              "multi_strategy": null,
+              "n_estimators": 125,
+              "n_jobs": 1,
+              "num_parallel_tree": null,
+              "random_state": 19,
+              "reg_alpha": null,
+              "reg_lambda": null,
+              "sampling_method": null,
+              "scale_pos_weight": null,
+              "subsample": null,
+              "tree_method": null,
+              "validate_parameters": null,
+              "verbosity": null
+            },
+            "train_metrics": {
+              "mcc": 0.5701831753136357,
+              "recall": 0.6774193548387096,
+              "f1": 0.711864406779661,
+              "f2": 0.6907894736842105,
+              "pr_auc": 0.8088752952191317,
+              "roc_auc": 0.8869767069558954,
+              "balanced_accuracy": 0.7779156327543424,
+              "precision": 0.75,
+              "accuracy": 0.8080645161290323
+            },
+            "cv_mcc_mean": 0.4334868376301502,
+            "cv_to_test_mcc_gap": 0.0578523049306337,
+            "test_metrics": {
+              "mcc": 0.4913391425607839,
+              "recall": 0.6111111111111112,
+              "f1": 0.6534653465346535,
+              "f2": 0.6273764258555133,
+              "pr_auc": 0.790083821335441,
+              "roc_auc": 0.8331517792302107,
+              "balanced_accuracy": 0.7369281045751634,
+              "precision": 0.7021276595744681,
+              "accuracy": 0.7756410256410257
+            },
+            "confusion_counts": {
+              "tn": 88,
+              "fp": 14,
+              "fn": 21,
+              "tp": 33
+            },
+            "error_profiles": {
+              "tn": {
+                "count": 88,
+                "means": {
+                  "glucose": 104.62352941176471,
+                  "bmi": 30.429069767441856,
+                  "age": 31.647727272727273,
+                  "diabetes_pedigree": 0.41750000000000004
+                },
+                "observed_n": {
+                  "glucose": 85,
+                  "bmi": 86,
+                  "age": 88,
+                  "diabetes_pedigree": 88
+                }
+              },
+              "fp": {
+                "count": 14,
+                "means": {
+                  "glucose": 143.92307692307693,
+                  "bmi": 34.57692307692307,
+                  "age": 37.42857142857143,
+                  "diabetes_pedigree": 0.42214285714285715
+                },
+                "observed_n": {
+                  "glucose": 13,
+                  "bmi": 13,
+                  "age": 14,
+                  "diabetes_pedigree": 14
+                }
+              },
+              "fn": {
+                "count": 21,
+                "means": {
+                  "glucose": 110.9,
+                  "bmi": 32.63999999999999,
+                  "age": 37.38095238095238,
+                  "diabetes_pedigree": 0.5446666666666666
+                },
+                "observed_n": {
+                  "glucose": 20,
+                  "bmi": 20,
+                  "age": 21,
+                  "diabetes_pedigree": 21
+                }
+              },
+              "tp": {
+                "count": 33,
+                "means": {
+                  "glucose": 158.9,
+                  "bmi": 36.725806451612904,
+                  "age": 36.78787878787879,
+                  "diabetes_pedigree": 0.5814848484848485
+                },
+                "observed_n": {
+                  "glucose": 30,
+                  "bmi": 31,
+                  "age": 33,
+                  "diabetes_pedigree": 33
+                }
+              }
+            },
+            "feature_importances": {
+              "pregnancies": 0.09488295018672943,
+              "glucose": 0.2637498378753662,
+              "blood_pressure": 0.03688500076532364,
+              "skin_thickness": 0.11017341911792755,
+              "insulin": 0.2201586663722992,
+              "bmi": 0.11921801418066025,
+              "diabetes_pedigree": 0.05839547887444496,
+              "age": 0.09653668850660324
+            },
+            "inner_diagnostic_group_crossings": 0,
+            "inner_cv_group_crossings": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "65/35": {
+      "train_shape": [
+        504,
+        8
+      ],
+      "test_shape": [
+        272,
+        8
+      ],
+      "train_class_counts": {
+        "0": 328,
+        "1": 176
+      },
+      "test_class_counts": {
+        "0": 177,
+        "1": 95
+      },
+      "outer_group_crossings": 0,
+      "cv_group_crossings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "models": {
+        "rf": {
+          "baseline": {
+            "best_params": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 1,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 100,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 19,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "train_metrics": {
+              "mcc": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f2": 1.0,
+              "pr_auc": 1.0,
+              "roc_auc": 1.0,
+              "balanced_accuracy": 1.0,
+              "precision": 1.0,
+              "accuracy": 1.0
+            },
+            "cv_mcc_mean": null,
+            "cv_to_test_mcc_gap": null,
+            "test_metrics": {
+              "mcc": 0.45796656316861584,
+              "recall": 0.5789473684210527,
+              "f1": 0.6285714285714286,
+              "f2": 0.5978260869565217,
+              "pr_auc": 0.6893562324869181,
+              "roc_auc": 0.8045495093666369,
+              "balanced_accuracy": 0.7188522152839727,
+              "precision": 0.6875,
+              "accuracy": 0.7610294117647058
+            },
+            "confusion_counts": {
+              "tn": 152,
+              "fp": 25,
+              "fn": 40,
+              "tp": 55
+            },
+            "error_profiles": {
+              "tn": {
+                "count": 152,
+                "means": {
+                  "glucose": 105.44137931034483,
+                  "bmi": 30.022222222222226,
+                  "age": 30.486842105263158,
+                  "diabetes_pedigree": 0.4219473684210526
+                },
+                "observed_n": {
+                  "glucose": 145,
+                  "bmi": 144,
+                  "age": 152,
+                  "diabetes_pedigree": 152
+                }
+              },
+              "fp": {
+                "count": 25,
+                "means": {
+                  "glucose": 143.5,
+                  "bmi": 35.958333333333336,
+                  "age": 36.541666666666664,
+                  "diabetes_pedigree": 0.50264
+                },
+                "observed_n": {
+                  "glucose": 24,
+                  "bmi": 24,
+                  "age": 24,
+                  "diabetes_pedigree": 25
+                }
+              },
+              "fn": {
+                "count": 40,
+                "means": {
+                  "glucose": 116.83783783783784,
+                  "bmi": 31.98,
+                  "age": 36.0,
+                  "diabetes_pedigree": 0.43125
+                },
+                "observed_n": {
+                  "glucose": 37,
+                  "bmi": 40,
+                  "age": 40,
+                  "diabetes_pedigree": 40
+                }
+              },
+              "tp": {
+                "count": 55,
+                "means": {
+                  "glucose": 154.3846153846154,
+                  "bmi": 36.64313725490196,
+                  "age": 38.41818181818182,
+                  "diabetes_pedigree": 0.6328727272727273
+                },
+                "observed_n": {
+                  "glucose": 52,
+                  "bmi": 51,
+                  "age": 55,
+                  "diabetes_pedigree": 55
+                }
+              }
+            }
+          },
+          "tuned": {
+            "best_params": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 4,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 100,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 19,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "train_metrics": {
+              "mcc": 0.8148694631931052,
+              "recall": 0.8465909090909091,
+              "f1": 0.8764705882352941,
+              "f2": 0.8582949308755761,
+              "pr_auc": 0.9662409198349912,
+              "roc_auc": 0.979524667405765,
+              "balanced_accuracy": 0.9004296008869179,
+              "precision": 0.9085365853658537,
+              "accuracy": 0.9166666666666666
+            },
+            "cv_mcc_mean": 0.4414281531049723,
+            "cv_to_test_mcc_gap": 0.011800094960972951,
+            "test_metrics": {
+              "mcc": 0.45322824806594525,
+              "recall": 0.5473684210526316,
+              "f1": 0.6153846153846154,
+              "f2": 0.5726872246696035,
+              "pr_auc": 0.6898997592327628,
+              "roc_auc": 0.808444840915849,
+              "balanced_accuracy": 0.7115373178709485,
+              "precision": 0.7027027027027027,
+              "accuracy": 0.7610294117647058
+            },
+            "confusion_counts": {
+              "tn": 155,
+              "fp": 22,
+              "fn": 43,
+              "tp": 52
+            },
+            "error_profiles": {
+              "tn": {
+                "count": 155,
+                "means": {
+                  "glucose": 105.85714285714286,
+                  "bmi": 30.106164383561644,
+                  "age": 30.941935483870967,
+                  "diabetes_pedigree": 0.41892258064516136
+                },
+                "observed_n": {
+                  "glucose": 147,
+                  "bmi": 146,
+                  "age": 155,
+                  "diabetes_pedigree": 155
+                }
+              },
+              "fp": {
+                "count": 22,
+                "means": {
+                  "glucose": 144.1818181818182,
+                  "bmi": 35.940909090909095,
+                  "age": 34.04761904761905,
+                  "diabetes_pedigree": 0.5349545454545453
+                },
+                "observed_n": {
+                  "glucose": 22,
+                  "bmi": 22,
+                  "age": 21,
+                  "diabetes_pedigree": 22
+                }
+              },
+              "fn": {
+                "count": 43,
+                "means": {
+                  "glucose": 114.5,
+                  "bmi": 31.78809523809523,
+                  "age": 36.76744186046512,
+                  "diabetes_pedigree": 0.46304651162790694
+                },
+                "observed_n": {
+                  "glucose": 40,
+                  "bmi": 42,
+                  "age": 43,
+                  "diabetes_pedigree": 43
+                }
+              },
+              "tp": {
+                "count": 52,
+                "means": {
+                  "glucose": 158.59183673469389,
+                  "bmi": 36.997959183673466,
+                  "age": 37.92307692307692,
+                  "diabetes_pedigree": 0.6182115384615384
+                },
+                "observed_n": {
+                  "glucose": 49,
+                  "bmi": 49,
+                  "age": 52,
+                  "diabetes_pedigree": 52
+                }
+              }
+            },
+            "feature_importances": {
+              "pregnancies": 0.06125446502656165,
+              "glucose": 0.31794401693377305,
+              "blood_pressure": 0.057454027441450915,
+              "skin_thickness": 0.1037083914705039,
+              "insulin": 0.1375176048361209,
+              "bmi": 0.12348226382880145,
+              "diabetes_pedigree": 0.0957129989327967,
+              "age": 0.10292623152999122
+            },
+            "inner_diagnostic_group_crossings": 0,
+            "inner_cv_group_crossings": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "xgb": {
+          "baseline": {
+            "best_params": {
+              "objective": "binary:logistic",
+              "base_score": null,
+              "booster": null,
+              "callbacks": null,
+              "colsample_bylevel": null,
+              "colsample_bynode": null,
+              "colsample_bytree": null,
+              "device": null,
+              "early_stopping_rounds": null,
+              "enable_categorical": false,
+              "eval_metric": "logloss",
+              "feature_types": null,
+              "feature_weights": null,
+              "gamma": null,
+              "grow_policy": null,
+              "importance_type": null,
+              "interaction_constraints": null,
+              "learning_rate": null,
+              "max_bin": null,
+              "max_cat_threshold": null,
+              "max_cat_to_onehot": null,
+              "max_delta_step": null,
+              "max_depth": null,
+              "max_leaves": null,
+              "min_child_weight": null,
+              "missing": "NaN",
+              "monotone_constraints": null,
+              "multi_strategy": null,
+              "n_estimators": null,
+              "n_jobs": 1,
+              "num_parallel_tree": null,
+              "random_state": 19,
+              "reg_alpha": null,
+              "reg_lambda": null,
+              "sampling_method": null,
+              "scale_pos_weight": null,
+              "subsample": null,
+              "tree_method": null,
+              "validate_parameters": null,
+              "verbosity": null
+            },
+            "train_metrics": {
+              "mcc": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "f2": 1.0,
+              "pr_auc": 0.9999999999999999,
+              "roc_auc": 1.0,
+              "balanced_accuracy": 1.0,
+              "precision": 1.0,
+              "accuracy": 1.0
+            },
+            "cv_mcc_mean": null,
+            "cv_to_test_mcc_gap": null,
+            "test_metrics": {
+              "mcc": 0.42411686067354426,
+              "recall": 0.5578947368421052,
+              "f1": 0.6057142857142858,
+              "f2": 0.5760869565217391,
+              "pr_auc": 0.650428048861279,
+              "roc_auc": 0.7851917930419268,
+              "balanced_accuracy": 0.7026761819803746,
+              "precision": 0.6625,
+              "accuracy": 0.7463235294117647
+            },
+            "confusion_counts": {
+              "tn": 150,
+              "fp": 27,
+              "fn": 42,
+              "tp": 53
+            },
+            "error_profiles": {
+              "tn": {
+                "count": 150,
+                "means": {
+                  "glucose": 105.5104895104895,
+                  "bmi": 30.128169014084513,
+                  "age": 30.476510067114095,
+                  "diabetes_pedigree": 0.42242
+                },
+                "observed_n": {
+                  "glucose": 143,
+                  "bmi": 142,
+                  "age": 149,
+                  "diabetes_pedigree": 150
+                }
+              },
+              "fp": {
+                "count": 27,
+                "means": {
+                  "glucose": 140.19230769230768,
+                  "bmi": 34.92307692307692,
+                  "age": 35.925925925925924,
+                  "diabetes_pedigree": 0.49403703703703705
+                },
+                "observed_n": {
+                  "glucose": 26,
+                  "bmi": 26,
+                  "age": 27,
+                  "diabetes_pedigree": 27
+                }
+              },
+              "fn": {
+                "count": 42,
+                "means": {
+                  "glucose": 117.8974358974359,
+                  "bmi": 32.412499999999994,
+                  "age": 36.54761904761905,
+                  "diabetes_pedigree": 0.4337380952380952
+                },
+                "observed_n": {
+                  "glucose": 39,
+                  "bmi": 40,
+                  "age": 42,
+                  "diabetes_pedigree": 42
+                }
+              },
+              "tp": {
+                "count": 53,
+                "means": {
+                  "glucose": 155.06,
+                  "bmi": 36.30392156862745,
+                  "age": 38.075471698113205,
+                  "diabetes_pedigree": 0.6385094339622641
+                },
+                "observed_n": {
+                  "glucose": 50,
+                  "bmi": 51,
+                  "age": 53,
+                  "diabetes_pedigree": 53
+                }
+              }
+            }
+          },
+          "tuned": {
+            "best_params": {
+              "objective": "binary:logistic",
+              "base_score": null,
+              "booster": null,
+              "callbacks": null,
+              "colsample_bylevel": null,
+              "colsample_bynode": null,
+              "colsample_bytree": null,
+              "device": null,
+              "early_stopping_rounds": null,
+              "enable_categorical": false,
+              "eval_metric": "logloss",
+              "feature_types": null,
+              "feature_weights": null,
+              "gamma": null,
+              "grow_policy": null,
+              "importance_type": null,
+              "interaction_constraints": null,
+              "learning_rate": 0.03,
+              "max_bin": null,
+              "max_cat_threshold": null,
+              "max_cat_to_onehot": null,
+              "max_delta_step": null,
+              "max_depth": 2,
+              "max_leaves": null,
+              "min_child_weight": null,
+              "missing": "NaN",
+              "monotone_constraints": null,
+              "multi_strategy": null,
+              "n_estimators": 125,
+              "n_jobs": 1,
+              "num_parallel_tree": null,
+              "random_state": 19,
+              "reg_alpha": null,
+              "reg_lambda": null,
+              "sampling_method": null,
+              "scale_pos_weight": null,
+              "subsample": null,
+              "tree_method": null,
+              "validate_parameters": null,
+              "verbosity": null
+            },
+            "train_metrics": {
+              "mcc": 0.5965388573219067,
+              "recall": 0.6590909090909091,
+              "f1": 0.7204968944099379,
+              "f2": 0.6823529411764706,
+              "pr_auc": 0.8256637846875035,
+              "roc_auc": 0.9006981014412417,
+              "balanced_accuracy": 0.7838137472283814,
+              "precision": 0.7945205479452054,
+              "accuracy": 0.8214285714285714
+            },
+            "cv_mcc_mean": 0.43975050433021484,
+            "cv_to_test_mcc_gap": 0.01929950155411775,
+            "test_metrics": {
+              "mcc": 0.4590500058843326,
+              "recall": 0.5263157894736842,
+              "f1": 0.6097560975609756,
+              "f2": 0.5567928730512249,
+              "pr_auc": 0.731580021822455,
+              "roc_auc": 0.8158489443948855,
+              "balanced_accuracy": 0.7094855783526612,
+              "precision": 0.7246376811594203,
+              "accuracy": 0.7647058823529411
+            },
+            "confusion_counts": {
+              "tn": 158,
+              "fp": 19,
+              "fn": 45,
+              "tp": 50
+            },
+            "error_profiles": {
+              "tn": {
+                "count": 158,
+                "means": {
+                  "glucose": 106.01324503311258,
+                  "bmi": 30.31933333333333,
+                  "age": 30.746835443037973,
+                  "diabetes_pedigree": 0.42378481012658226
+                },
+                "observed_n": {
+                  "glucose": 151,
+                  "bmi": 150,
+                  "age": 158,
+                  "diabetes_pedigree": 158
+                }
+              },
+              "fp": {
+                "count": 19,
+                "means": {
+                  "glucose": 151.38888888888889,
+                  "bmi": 35.461111111111116,
+                  "age": 36.27777777777778,
+                  "diabetes_pedigree": 0.5128421052631579
+                },
+                "observed_n": {
+                  "glucose": 18,
+                  "bmi": 18,
+                  "age": 18,
+                  "diabetes_pedigree": 19
+                }
+              },
+              "fn": {
+                "count": 45,
+                "means": {
+                  "glucose": 114.1951219512195,
+                  "bmi": 32.11136363636364,
+                  "age": 37.2,
+                  "diabetes_pedigree": 0.4783333333333333
+                },
+                "observed_n": {
+                  "glucose": 41,
+                  "bmi": 44,
+                  "age": 45,
+                  "diabetes_pedigree": 45
+                }
+              },
+              "tp": {
+                "count": 50,
+                "means": {
+                  "glucose": 159.77083333333334,
+                  "bmi": 36.91702127659574,
+                  "age": 37.58,
+                  "diabetes_pedigree": 0.61066
+                },
+                "observed_n": {
+                  "glucose": 48,
+                  "bmi": 47,
+                  "age": 50,
+                  "diabetes_pedigree": 50
+                }
+              }
+            },
+            "feature_importances": {
+              "pregnancies": 0.11209724843502045,
+              "glucose": 0.36446821689605713,
+              "blood_pressure": 0.03355325385928154,
+              "skin_thickness": 0.07067249715328217,
+              "insulin": 0.13281063735485077,
+              "bmi": 0.13240787386894226,
+              "diabetes_pedigree": 0.05652972683310509,
+              "age": 0.09746058285236359
+            },
+            "inner_diagnostic_group_crossings": 0,
+            "inner_cv_group_crossings": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
